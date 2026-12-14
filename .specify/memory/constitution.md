@@ -1,50 +1,130 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+- Version change: 1.0.0 -> 1.1.0
+- Modified principles:
+  - V. Maintainability and Operational Clarity: materially expanded to include complete documentation
+- Added principles:
+  - VI. Security-First Input Handling
+  - VII. Microservices Architecture
+- Added sections: none
+- Removed sections: none
+- Follow-up TODOs: TODO(RATIFICATION_DATE): confirm the original adoption date.
+-->
+
+# Inventario Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Specification Before Implementation
+Every feature MUST begin from a written specification that defines its user outcomes,
+scope, acceptance criteria, and explicit exclusions. Plans and tasks MUST trace back to
+those requirements, and unrelated implementation work MUST NOT be introduced.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+This discipline prevents scope drift and makes review decisions reproducible.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### II. Test-First Verification
+Behavior changes MUST have a failing automated test or measurable acceptance check before
+implementation begins. The implementation MUST then satisfy the test, and the test suite
+MUST pass before work is considered complete.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+This principle makes correctness observable and prevents regressions in inventory workflows.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### III. Data Integrity and Traceability
+Inventory quantities, identifiers, statuses, and transactions MUST remain consistent across
+the application, storage, and integrations. Mutations MUST validate state, preserve a
+clear audit trail where applicable, and avoid silent data loss or unintended inventory changes.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+Data integrity is mandatory because inaccurate records can produce operational and financial
+errors.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### IV. Integration and Contract Testing
+Changes that cross module, API, storage, or external-system boundaries MUST include integration
+tests covering successful flows and relevant failure cases. Communication formats and contract
+changes MUST be explicit and backward-compatible unless a documented migration is approved.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+This reduces failures caused by mismatched assumptions between components.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### V. Maintainability and Operational Clarity
+Implementations MUST favor the smallest understandable solution that satisfies the requirements.
+Public behavior and operationally relevant failures MUST be documented. Logs, errors, and
+diagnostics MUST provide enough context to identify the affected operation without exposing
+credentials or sensitive data.
+
+Simple, observable implementations are easier to verify, operate, and maintain.
+
+### VI. Security-First Input Handling
+Every user input MUST be validated before use, including type, format, range, length,
+authorization context, and allowed values. Validation failures MUST be rejected without
+exposing internal state, secrets, or implementation details. Inputs MUST also be encoded or
+escaped at the correct boundary to prevent injection or cross-context interpretation.
+
+Security controls are mandatory because untrusted input is a primary attack surface.
+
+### VII. Microservices Architecture
+The system MUST be organized into independently deployable microservices with clear
+ownership boundaries and explicit contracts. Inter-service communication MUST be authenticated,
+authorized, observable, and resilient to partial failures. A service MUST NOT access another
+service's private data stores or bypass its public contract.
+
+This architecture limits blast radius and permits independent delivery while preserving
+consistent inventory behavior across boundaries.
+
+### VIII. Complete Code Documentation
+All code modules, public APIs, configuration options, data structures, and non-obvious
+workflows MUST be documented for their purpose, inputs, outputs, side effects, and failure
+behavior. Documentation MUST be updated in the same change as the implementation and reviewed
+for accuracy.
+
+Complete documentation prevents implicit knowledge from becoming a dependency and enables
+safe operation and maintenance.
+
+## Technical and Operational Constraints
+
+- Persistent inventory state MUST use defined data types and constraints that prevent invalid
+  quantities or identifiers.
+- Every user input boundary MUST enforce allowlisted validation and MUST reject values outside
+  the expected type, format, range, or length.
+- Authentication and authorization MUST be verified for every protected operation, and security
+  decisions MUST NOT rely on client-controlled state.
+- Microservice APIs and event contracts MUST be versioned or migrated through a documented
+  compatibility process.
+- Inter-service calls MUST include bounded timeouts, retry limits, failure handling, and
+  traceable correlation identifiers.
+- Destructive operations and bulk updates MUST require explicit confirmation or an equivalent
+  authorization mechanism.
+- User-facing messages MUST distinguish expected validation outcomes from unexpected system
+  failures.
+- Dependencies MUST be pinned or managed through a reproducible project manifest, and security
+  updates MUST be reviewed before adoption.
+- Performance-sensitive paths MUST establish measurable thresholds before optimization.
+- Production configuration and operational runbooks MUST be documented and kept synchronized
+  with deployable code.
+
+## Development Workflow and Quality Gates
+
+- Work MUST follow an approved spec, plan, and task sequence when Spec Kit is used.
+- Changes MUST be reviewed for requirement coverage, data integrity, test coverage, and
+  unintended scope.
+- Security and microservice-boundary changes MUST include threat or failure analysis,
+  positive and negative validation tests, and contract verification.
+- Code review MUST verify that public modules and APIs have complete documentation and that
+  documentation matches implementation behavior.
+- The smallest relevant test suite MUST pass after implementation, and broader validation MUST
+  be run when shared contracts or data models change.
+- Complexity MUST be justified against a simpler alternative in the plan and implementation
+  review.
+- Generated or modified files MUST be limited to the scope authorized by the active specification.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution supersedes conflicting project practices. Amendments MUST document the
+motivating need, affected principles or sections, migration impact, and approval by the project
+maintainer. Any amendment MUST update the semantic version and amendment date in this document.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+Versioning follows semantic rules: a MAJOR bump is required for incompatible governance or
+principle removal/redefinition; a MINOR bump is required for a new or materially expanded
+principle or section; and a PATCH bump is required for clarifications or non-semantic wording
+changes. Every pull request and review MUST verify compliance with the current constitution.
+Exceptions MUST be documented with a reason and an expiration or migration plan.
+
+**Version**: 1.1.0 | **Ratified**: TODO(RATIFICATION_DATE): confirm the original adoption date | **Last Amended**: 2026-12-13
